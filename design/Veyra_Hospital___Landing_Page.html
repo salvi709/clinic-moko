@@ -1,0 +1,907 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veyra Hospital — Care that moves you forward</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="be16e578e17038f5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#123B40',
+        'on-deep-teal': '#F8FAF8',
+        'warm-white': '#F8FAF8',
+        'on-warm-white': '#123B40',
+        'soft-mint': '#DCEBE5',
+        'on-soft-mint': '#123B40',
+        'sage': '#A8C8BB',
+        'on-sage': '#123B40',
+        'warm-sand': '#D7A76B',
+        'on-warm-sand': '#123B40',
+        'primary': '#123B40',
+        'on-primary': '#F8FAF8',
+        'secondary': '#A8C8BB',
+        'on-secondary': '#123B40',
+        'accent': '#D7A76B',
+        'on-accent': '#123B40',
+        'surface': '#F8FAF8',
+        'on-surface': '#123B40',
+        'surface-container': '#DCEBE5',
+        'on-surface-variant': '#264C52',
+        'outline': '#A8C8BB',
+        'outline-variant': '#DCEBE5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section-sm': '80px',
+        'section-lg': '120px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl-mobile': ['44px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.015em', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.005em', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.14em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '450ms',
+        'image-hover': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .reveal-section {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-soft-mint selection:text-deep-teal">
+  <div id="home" class="min-h-screen flex flex-col overflow-x-hidden bg-warm-white">
+
+    <!-- SECTION 01 — NAVIGATION -->
+    <header id="site-header" class="sticky top-0 z-40 bg-warm-white border-b border-outline-variant transition-colors duration-state-change ease-state-change">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl h-20 flex items-center justify-between gap-lg">
+        <!-- Left: Wordmark -->
+        <a href="#home" class="flex items-center gap-sm text-deep-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="26" height="26" rx="6" stroke="#123B40" stroke-width="1.5"></rect>
+            <path d="M9 10L14 19L19 10" stroke="#123B40" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="14" cy="8" r="1.5" fill="#D7A76B"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-wide uppercase text-deep-teal whitespace-nowrap">Veyra Hospital</span>
+        </a>
+
+        <!-- Centre: Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-xl">
+          <a href="#home" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface hover:text-accent transition-colors duration-state-change">Home</a>
+          <a href="#about" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+          <a href="#specialities" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Specialities</a>
+          <a href="#doctors" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Doctors</a>
+          <a href="#facilities" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Facilities</a>
+          <a href="#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- Right: CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openAppointmentModal()" class="hidden sm:inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-lg py-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 active:opacity-90">
+            <span data-design-text-token="label-lg">Book an Appointment</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline text-on-surface bg-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 02 — HERO -->
+      <section class="max-w-7xl mx-auto px-lg md:px-2xl pt-2xl pb-section-sm lg:pt-3xl lg:pb-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl lg:gap-xl items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-5 flex flex-col items-start gap-lg">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-px bg-warm-sand" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Multi-Speciality Healthcare</span>
+            </div>
+
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-deep-teal text-balance">
+              Care that <em class="italic font-normal">moves you</em> forward.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Exceptional healthcare. A more personal approach.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#specialities" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-xl py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Explore Our Care</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#doctors" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm rounded-full border border-primary bg-transparent text-primary px-xl py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Meet Our Doctors</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Layered Editorial Photography -->
+          <div class="lg:col-span-7 relative">
+            <div class="grid grid-cols-12 gap-md items-end">
+              <!-- Tonal Soft Mint Backdrop Accent -->
+              <div class="col-span-12 lg:col-span-10 lg:col-start-2 relative">
+                <div class="overflow-hidden rounded-xl border border-outline-variant bg-soft-mint">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBEzOX__ifcbInFLiYbCFY1kkHUawkLuejrjVpAmrnp1g2hOS9JJK1xLSUDv1bG0_j4Rm_u1UpITmp9W3_a8aEb9HSSVQJtoMA9NN7bTX8wDnWUIE_fXz1BTdRBkf9AvDikvl93-d9YFUZMPh-CjtVbb3tMAKS2L0qrADB5IbPmGNZ2gy8ycC9W41gnhb5yD3nASNCrTzA6deerJGxvGLMKJjz2dVvCVq5NK9A-o0engSsq-OKSyfuRPH3" alt="Sunlit contemporary atrium at Veyra Hospital with warm limestone and natural timber" class="w-full aspect-[4/3] object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]" data-stitch-original-src="57baefb2d147b4dc===../../images/hero_architecture.jpg">
+                </div>
+              </div>
+
+              <!-- Overlapping Human-Centred Inset -->
+              <div class="col-span-7 sm:col-span-5 lg:col-span-5 lg:col-start-1 lg:-mt-32 relative z-10">
+                <div class="overflow-hidden rounded-lg border-4 border-warm-white bg-soft-mint">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDY2d1V-T_irSo6Blg5YTHeTBR9e7xPaCdzihh9elbkXXOnfcq2sewuSCTScI6A7MbYzwz2buQ1I71Zu0zdTUVZYaE5Pu5oZm8ruMU--mg-evMXMOFK_H5Pf4pg05nUp-3reRoRSyBBGl57XyVnA46SrjG2mIrUcq7_R5cdvPUus5Io68L3IH2kvx1Q4vmvtvDiaOzMOWskEGHhMSiMx4OdY3oPkQtuaN5ukvnYXWj183VFawCduZ-yXyr8" alt="Veyra Hospital physician listening attentively to a patient during consultation" class="w-full aspect-[3/4] object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]" data-stitch-original-src="b6c11ed491eb9586===../../images/hero_care_detail.jpg">
+                </div>
+              </div>
+
+              <!-- Restrained Editorial Caption Block -->
+              <div class="col-span-5 sm:col-span-7 lg:col-span-6 lg:col-start-7 flex flex-col gap-xs pt-md border-t border-outline">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Architectural Calm</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Designed around natural light, acoustic quiet, and unhurried clinical conversations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — INTRODUCTION -->
+      <section id="about" class="reveal-section border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <!-- Left Architectural Image -->
+            <div class="lg:col-span-6 order-2 lg:order-1">
+              <div class="relative p-md sm:p-lg bg-soft-mint rounded-xl">
+                <div class="overflow-hidden rounded-lg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHRoIi4CEAyUQcW2KnkTQvKL58WooeifayRjSC9cRQorarJyLxd9wSE-WOeq0iPbmyFpTqBgmKa15ZE9slIklzB-rdBRmNPXu8LEYUBnheOyegh5HTEx8MoZyEMfCfF3wicWdmrxbYHlFlNnkBBnHy42fARYx222vn0IjVRM4UPp9b6Hv9mu0pvoYQiKNmnXFjYdqPWFUwzLUWd5ZeiGQQFppYPirw1FVNqd-ADQ5wZ2md-VkDA8xpwx92" alt="Quiet hospital gallery corridor overlooking a courtyard garden at Veyra Hospital" class="w-full aspect-[4/3] object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]" data-stitch-original-src="0a103fd41479fc7c===../../images/intro_philosophy.jpg">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Concise Editorial Copy -->
+            <div class="lg:col-span-5 lg:col-start-8 order-1 lg:order-2 flex flex-col gap-lg">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Our Philosophy</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-deep-teal text-balance">
+                Healthcare, thoughtfully delivered.
+              </h2>
+              <div class="w-12 h-px bg-warm-sand" aria-hidden="true"></div>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                At Veyra Hospital, clinical precision and human empathy belong together. Every consultation, diagnostic pathway, and recovery space is shaped to reduce anxiety and give you clarity.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+                Our multidisciplinary teams collaborate under one roof, ensuring your care feels seamless, unhurried, and centred entirely around your wellbeing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 — SPECIALITIES -->
+      <section id="specialities" class="reveal-section border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+            <!-- Left Anchored Header & Interactive Tonal Preview -->
+            <div class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-xl">
+              <div class="flex flex-col gap-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Clinical Departments</span>
+                <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-deep-teal text-balance">
+                  Expertise across every stage of care.
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+                  Select a department to preview its clinical focus and consultation pathways.
+                </p>
+              </div>
+
+              <!-- COMPONENT: card-elevated -->
+              <article id="speciality-preview" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-soft-mint rounded-lg p-xl flex flex-col gap-md border border-outline">
+                <div class="flex items-center justify-between">
+                  <span id="preview-tag" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Department Focus</span>
+                  <span id="preview-icon" class="material-symbols-outlined text-headline-md text-deep-teal" aria-hidden="true">cardiology</span>
+                </div>
+                <header class="flex flex-col gap-xs">
+                  <h3 id="preview-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Cardiology</h3>
+                  <p id="preview-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Preventive &amp; Interventional Heart Care</p>
+                </header>
+                <div>
+                  <p id="preview-body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                    Comprehensive cardiovascular diagnostics, rhythm management, and long-term preventive care led by senior cardiac specialists.
+                  </p>
+                </div>
+                <div class="pt-sm">
+                  <button type="button" onclick="openAppointmentModal()" class="inline-flex items-center gap-xs font-label text-label-lg text-deep-teal hover:text-on-surface-variant transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Book a specialist consultation</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Right Editorial Department Index (No Repetitive Card Grid) -->
+            <div class="lg:col-span-7 flex flex-col border-t border-outline">
+              <!-- Department 1 -->
+              <button type="button" onclick="selectSpeciality(0)" class="speciality-row group w-full text-left py-lg border-b border-outline flex items-center justify-between gap-lg transition-colors duration-state-change hover:bg-soft-mint/50 px-md -mx-md rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <div class="flex items-center gap-lg">
+                  <span class="material-symbols-outlined text-title-lg text-deep-teal mt-1 shrink-0" aria-hidden="true">cardiology</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Cardiology</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                      Non-invasive cardiac imaging, interventional procedures, and personalised heart health programmes.
+                    </p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0 mt-1 transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- Department 2 -->
+              <button type="button" onclick="selectSpeciality(1)" class="speciality-row group w-full text-left py-lg border-b border-outline flex items-center justify-between gap-lg transition-colors duration-state-change hover:bg-soft-mint/50 px-md -mx-md rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <div class="flex items-center gap-lg">
+                  <span class="material-symbols-outlined text-title-lg text-deep-teal mt-1 shrink-0" aria-hidden="true">orthopedics</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Orthopaedics</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                      Joint preservation, sports injury reconstruction, and integrated musculoskeletal rehabilitation.
+                    </p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0 mt-1 transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- Department 3 -->
+              <button type="button" onclick="selectSpeciality(2)" class="speciality-row group w-full text-left py-lg border-b border-outline flex items-center justify-between gap-lg transition-colors duration-state-change hover:bg-soft-mint/50 px-md -mx-md rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <div class="flex items-center gap-lg">
+                  <span class="material-symbols-outlined text-title-lg text-deep-teal mt-1 shrink-0" aria-hidden="true">neurology</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Neurology</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                      Diagnostic evaluation and ongoing care for brain, spine, and peripheral nervous system conditions.
+                    </p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0 mt-1 transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- Department 4 -->
+              <button type="button" onclick="selectSpeciality(3)" class="speciality-row group w-full text-left py-lg border-b border-outline flex items-center justify-between gap-lg transition-colors duration-state-change hover:bg-soft-mint/50 px-md -mx-md rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <div class="flex items-center gap-lg">
+                  <span class="material-symbols-outlined text-title-lg text-deep-teal mt-1 shrink-0" aria-hidden="true">biotech</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Oncology</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                      Multidisciplinary tumour boards, targeted therapies, and compassionate supportive care pathways.
+                    </p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0 mt-1 transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- Department 5 -->
+              <button type="button" onclick="selectSpeciality(4)" class="speciality-row group w-full text-left py-lg border-b border-outline flex items-center justify-between gap-lg transition-colors duration-state-change hover:bg-soft-mint/50 px-md -mx-md rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <div class="flex items-center gap-lg">
+                  <span class="material-symbols-outlined text-title-lg text-deep-teal mt-1 shrink-0" aria-hidden="true">child_care</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Paediatrics</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                      Gentle, family-centred medical care from infancy through adolescence in calm surroundings.
+                    </p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0 mt-1 transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- Department 6 -->
+              <button type="button" onclick="selectSpeciality(5)" class="speciality-row group w-full text-left py-lg border-b border-outline flex items-center justify-between gap-lg transition-colors duration-state-change hover:bg-soft-mint/50 px-md -mx-md rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <div class="flex items-center gap-lg">
+                  <span class="material-symbols-outlined text-title-lg text-deep-teal mt-1 shrink-0" aria-hidden="true">stethoscope</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">General Medicine</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                      Preventive health assessments, chronic condition management, and coordinated specialist referrals.
+                    </p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0 mt-1 transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05 — WHY VEYRA -->
+      <section class="reveal-section bg-soft-mint py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <!-- Left Content Pillars -->
+            <div class="lg:col-span-6 flex flex-col gap-xl">
+              <div class="flex flex-col gap-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">The Veyra Standard</span>
+                <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-deep-teal text-balance">
+                  Care that puts people first.
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-xl pt-md border-t border-outline">
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-teal">01 / Empathy</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-teal">Patient-centred care</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Every treatment plan begins with listening carefully to your concerns, preferences, and daily life.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-teal">02 / Clinical Depth</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-teal">Experienced medical professionals</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Senior consultants, specialist nurses, and therapists working side by side across disciplines.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-teal">03 / Environment</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-teal">Modern medical facilities</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Contemporary diagnostic suites and restorative inpatient rooms designed for calm and privacy.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-deep-teal">04 / Continuity</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-teal">Coordinated healthcare services</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Clear communication between your GP, diagnostic team, and specialists at every step.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Editorial Portrait -->
+            <div class="lg:col-span-5 lg:col-start-8">
+              <div class="overflow-hidden rounded-xl border border-outline bg-warm-white p-sm">
+                <div class="overflow-hidden rounded-lg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrALwBSGAyAgXfuXfXxVbJ49VGTBSsP3PagGZ0MOktbO1icBfeYvg3imcLcjAZYCv-mHjZGVhw0VpR4q4lM0BmYBGlz2pQ0_7jMD9Ftu4mS3VBRwHANnF-S8ugQImEzePQse1s47iyM5QB_dS9_xJadWr1I6-ZwPEhjsHtuM4e8-s7gJpi0r9gXy9-TjRj1sywiiE1Uin-WCFnt1xJxkB1tW04QiPMdDTpV1ZjVpd8ADuzowbmPvjg-SCg" alt="Two Veyra Hospital physicians consulting together in a bright corridor" class="w-full aspect-[3/4] object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]" data-stitch-original-src="71964e99cddc061e===../../images/why_veyra_care.jpg">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06 — FEATURED DOCTORS -->
+      <section id="doctors" class="reveal-section bg-warm-white py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg pb-2xl border-b border-outline-variant mb-2xl">
+            <div class="flex flex-col gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Clinical Leadership</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-deep-teal text-balance">
+                Meet the people behind your care.
+              </h2>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-sm text-pretty">
+              Conceptual specialist profiles illustrating Veyra Hospital&#39;s multidisciplinary clinical team.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2xl items-stretch">
+            <!-- Doctor 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-lg group">
+              <div class="flex flex-col gap-md">
+                <div class="overflow-hidden rounded-lg bg-soft-mint border border-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaNtSAzwrvx7K0FfrZ08rHzjaFPO8-ucdRcSFGCUK8VdOrczdbJySVGIix7p3LYI17EbESSeFAahQ_1TnAMDXApxjrfwS0fzUxFeeTcH2whMx9Y7kg1SwNL-pNQYj63qaJdoXpfR67smZZNnd8QqgNXjkLc5rVt4p1IU46E6MJpUSyNU5QQ6mVBrjMsMWSGbwJwkzC0uf9U-JufJHMwnprDCsrnzCONhdy4sVjLazbsSYV" alt="Portrait of Dr. Elena Vance, Consultant Cardiologist" class="w-full aspect-[3/4] object-cover object-top transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="8c5a4d765c198d36===../../images/doctor_1.jpg">
+                </div>
+                <header class="flex flex-col gap-xs pt-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Cardiology</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Dr. Elena Vance</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">MD, FRCP — Consultant Cardiologist</p>
+                </header>
+              </div>
+              <footer class="pt-sm border-t border-outline-variant">
+                <button type="button" onclick="openDoctorModal(0)" class="inline-flex items-center gap-xs font-label text-label-lg text-deep-teal hover:text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+                  <span data-design-text-token="label-lg">View profile</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Doctor 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-lg group">
+              <div class="flex flex-col gap-md">
+                <div class="overflow-hidden rounded-lg bg-soft-mint border border-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbnfwzNy9XTy4nJFDJ-EWGKahicyZtTwocW1sdJ-maGogH5kgX7G0jy4y6rdlI6gX1C24p6fDOFvSIvgVuWwKjZnmaBiApGhN7JL08ETuc8wI83rOt_i-bhyurw1cUrGVJRIWGccq2nF-pCIAlQ6H11wPm6TKwdbVy8JNowE_gpJGdv59eKdQDRk8voB3ifS-1a6sJZZUmo2h4vH13V3s-0PQ4fL08M42exXf-kX9ITPUt" alt="Portrait of Dr. Marcus Thorne, Consultant Orthopaedic Surgeon" class="w-full aspect-[3/4] object-cover object-top transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="4d6e575eee629c67===../../images/doctor_2.jpg">
+                </div>
+                <header class="flex flex-col gap-xs pt-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Orthopaedics</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Dr. Marcus Thorne</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">MBBS, MS (Orth) — Lead Orthopaedic Surgeon</p>
+                </header>
+              </div>
+              <footer class="pt-sm border-t border-outline-variant">
+                <button type="button" onclick="openDoctorModal(1)" class="inline-flex items-center gap-xs font-label text-label-lg text-deep-teal hover:text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+                  <span data-design-text-token="label-lg">View profile</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Doctor 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-lg group">
+              <div class="flex flex-col gap-md">
+                <div class="overflow-hidden rounded-lg bg-soft-mint border border-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgu3L2t7jLEYIgy9ZFEOHYGnqeD3juqiu-3oQ_u-muytmxk4uRm8JuMBsdRH2mKVV-gsJL5syywD4yLUiycoijNmKj2DOvBDlZw4phO2TB5oXQcwfXrz-x-YlqeTEWZDGG4nch_UYPUNLzoUBmehl-pP9Dk0b5NkXv9oGyCIrA1VBT0eTO8SlGTAD7GuubDn1UbxYOyHkRlCXGTelrSJEALMQ7o0RMXxtpYegqHnL3xLDl" alt="Portrait of Dr. Linnea Lindqvist, Consultant Neurologist" class="w-full aspect-[3/4] object-cover object-top transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="062a6ea67feb1211===../../images/doctor_3.jpg">
+                </div>
+                <header class="flex flex-col gap-xs pt-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Neurology</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-teal">Dr. Linnea Lindqvist</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">MD, PhD — Consultant Neurologist</p>
+                </header>
+              </div>
+              <footer class="pt-sm border-t border-outline-variant">
+                <button type="button" onclick="openDoctorModal(2)" class="inline-flex items-center gap-xs font-label text-label-lg text-deep-teal hover:text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+                  <span data-design-text-token="label-lg">View profile</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07 — FACILITIES -->
+      <section id="facilities" class="reveal-section border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg mb-2xl items-end">
+            <div class="lg:col-span-7 flex flex-col gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Architecture &amp; Spaces</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-deep-teal text-balance">
+                An environment designed around wellbeing.
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Natural timber, daylight-filled courtyards, and quiet clinical suites replace harsh institutional corridors with restorative calm.
+              </p>
+            </div>
+          </div>
+
+          <!-- Editorial Gallery -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+            <!-- Wide Hero Architecture Frame -->
+            <figure class="lg:col-span-12 flex flex-col gap-sm">
+              <div class="overflow-hidden rounded-xl border border-outline-variant bg-soft-mint">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqmH07B2rUNe52iB25gOAsPYytaaSYVrWSwmm0hXi1OgZYrgtRML6-BXnH3tJ8AL4n6wnEE1jCkcU6rcFwSUo5PfAdyBOL-f3TJkFGgXUn6tGQvqtz7O3YE9VxxPAdBg67LhCmfLC0KEpt0QJur0EnEPgbHdAm7sz6UNAk1OJ-3NtPwP_L7FgTAYysRbtIH1N3XoeruriPrXrgpHrs09MEl_HNcl6VueyDBGtIEa1ak_AgMW6ph0IZrxo" alt="Healing courtyard and main reception pavilion at Veyra Hospital" class="w-full aspect-[16/9] object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.02]" data-stitch-original-src="fccecd096616cdfd===../../images/facility_atrium.jpg">
+              </div>
+              <figcaption class="flex items-center justify-between pt-xs border-b border-outline-variant pb-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-deep-teal">The Central Courtyard &amp; Reception Pavilion</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Ground Level</span>
+              </figcaption>
+            </figure>
+
+            <!-- Asymmetric Secondary Frames -->
+            <figure class="lg:col-span-7 flex flex-col gap-sm">
+              <div class="overflow-hidden rounded-lg border border-outline-variant bg-soft-mint">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1SZQHomeTiUMeZ6H_s7z3Tn98c6AZKqcTNT2cJZ-i51BNppVC6oufrPf_5-V9ks7zuh3u0J0mBoXvYj82o4uZLXnjESAoY1EtpKFjVWTlDTCnY37LbOBGF0dc7k77PC1zYxYeM5o0NCxPbthgq4azb5Jqh-2TKVbqTmwU00_JTKMA74qK-CVZVEvl8ERp6IUG_5InR8lPCnN2mLf5-0z07VGhecXq4BSMcaeBjQC4mDLKVZtor4kbg" alt="Private inpatient recovery suite with warm oak panelling and garden views" class="w-full aspect-[4/3] object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]" data-stitch-original-src="016025041b258f6c===../../images/facility_suite.jpg">
+              </div>
+              <figcaption class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-deep-teal">Private Recovery Suites</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Quiet daylight-filtered inpatient rooms</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lg:col-span-5 flex flex-col gap-sm">
+              <div class="overflow-hidden rounded-lg border border-outline-variant bg-soft-mint">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAel9ZmX0dv4WshC_wsV1fJ14U91r6Ql7XVEBcBUxLEoxSDBIr2o5UiBSv2CH17NJGYFeARAn65NCE0PWSzymoRbdxcZ0vvNdFFJk1V-Cfl094147SRh6uTzZgHV_VhYXT0fSi90XXcZrsIBXhuDTW2Ciyx0e4PfVYEPS8GJ7ZTRPbSIB3KCeRqFFZ0kxWM_muCGfTMgtfB2xG4uD4lU03qOXzgmdy2xk1JApGo4Iv72kBUfMUp-c1PpurYlashgQ" alt="Modern diagnostic imaging suite with soft indirect lighting" class="w-full aspect-[4/3] object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]" data-stitch-original-src="7181e39b6579d5a6===../../images/facility_diagnostics.jpg">
+              </div>
+              <figcaption class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-deep-teal">Diagnostic Imaging Centre</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Warm ambient clinical suites</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 08 — APPOINTMENT CTA -->
+      <section id="contact" class="reveal-section bg-deep-teal text-on-deep-teal py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center border-y border-sage/30 py-2xl lg:py-3xl">
+            <div class="lg:col-span-7 flex flex-col gap-lg">
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-px bg-warm-sand" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage">Appointments &amp; Referrals</span>
+              </div>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-warm-white text-balance">
+                Your next step towards better health.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-mint max-w-prose text-pretty">
+                Our team is here to help you find the right care.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-center gap-lg">
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openAppointmentModal()" class="inline-flex items-center justify-center gap-sm rounded-full bg-warm-sand text-on-warm-sand px-2xl py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-soft-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-white focus-visible:ring-offset-2 focus-visible:ring-offset-deep-teal">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-lg">Request an Appointment</span>
+              </button>
+
+              <div class="flex flex-col lg:items-end gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-sage">Direct Care Coordination</span>
+                <a href="tel:+442079460192" data-design-text-token="title-md" class="font-title text-title-md text-warm-white hover:text-warm-sand transition-colors duration-state-change">+44 (0) 20 7946 0192</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTION 09 — FOOTER -->
+    <footer class="bg-deep-teal text-on-deep-teal pb-2xl">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2xl pb-2xl border-b border-sage/30">
+          <!-- Brand Statement -->
+          <div class="md:col-span-4 flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+                <rect x="1" y="1" width="26" height="26" rx="6" stroke="#F8FAF8" stroke-width="1.5"></rect>
+                <path d="M9 10L14 19L19 10" stroke="#F8FAF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="14" cy="8" r="1.5" fill="#D7A76B"></circle>
+              </svg>
+              <span data-design-text-token="title-md" class="font-title text-title-md tracking-wide uppercase text-warm-white">Veyra Hospital</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-mint max-w-xs text-pretty">
+              A contemporary multi-speciality healthcare institution combining clinical excellence, modern facilities, and compassionate patient care.
+            </p>
+          </div>
+
+          <!-- Navigation Links -->
+          <div class="md:col-span-2 flex flex-col gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage">Navigation</span>
+            <nav aria-label="Footer Navigation" class="flex flex-col gap-sm">
+              <a href="#home" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Home</a>
+              <a href="#about" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">About</a>
+              <a href="#specialities" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Specialities</a>
+              <a href="#doctors" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Doctors</a>
+              <a href="#facilities" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Facilities</a>
+              <a href="#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Contact</a>
+            </nav>
+          </div>
+
+          <!-- Speciality Links -->
+          <div class="md:col-span-3 flex flex-col gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage">Specialities</span>
+            <ul class="flex flex-col gap-sm">
+              <li><a href="#specialities" onclick="selectSpeciality(0)" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Cardiology</a></li>
+              <li><a href="#specialities" onclick="selectSpeciality(1)" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Orthopaedics</a></li>
+              <li><a href="#specialities" onclick="selectSpeciality(2)" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Neurology</a></li>
+              <li><a href="#specialities" onclick="selectSpeciality(3)" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Oncology</a></li>
+              <li><a href="#specialities" onclick="selectSpeciality(4)" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">Paediatrics</a></li>
+              <li><a href="#specialities" onclick="selectSpeciality(5)" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">General Medicine</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact & Location -->
+          <div class="md:col-span-3 flex flex-col gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage">Visit &amp; Contact</span>
+            <div class="flex flex-col gap-sm">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-mint">
+                48 Mercer Square, Marylebone<br>London W1G 8PR
+              </p>
+              <a href="mailto:care@veyrahospital.org" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">care@veyrahospital.org</a>
+              <a href="tel:+442079460192" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-white hover:text-warm-sand transition-colors duration-state-change">+44 (0) 20 7946 0192</a>
+            </div>
+            <div class="flex items-center gap-md pt-xs">
+              <a href="#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-sage hover:text-warm-white transition-colors duration-state-change">LinkedIn</a>
+              <a href="#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-sage hover:text-warm-white transition-colors duration-state-change">Instagram</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="pt-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-sage">
+            © 2026 Veyra Hospital. Fictional healthcare identity.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-sage">
+            Designed by Moko Studio
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <!-- COMPONENT: modal-drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="modal-drawer-title" class="m-0 ml-auto h-full max-w-xs w-full bg-surface text-on-surface border-l border-outline p-xl backdrop:bg-deep-teal/60">
+    <header class="flex items-center justify-between pb-md mb-lg border-b border-outline-variant">
+      <h2 id="modal-drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Veyra Hospital</h2>
+      <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <nav class="flex flex-col gap-md">
+      <a href="#home" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface hover:text-accent py-xs">Home</a>
+      <a href="#about" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface hover:text-accent py-xs">About</a>
+      <a href="#specialities" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface hover:text-accent py-xs">Specialities</a>
+      <a href="#doctors" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface hover:text-accent py-xs">Doctors</a>
+      <a href="#facilities" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface hover:text-accent py-xs">Facilities</a>
+      <a href="#contact" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface hover:text-accent py-xs">Contact</a>
+      <div class="pt-md border-t border-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close(); openAppointmentModal();" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-lg py-md font-label text-label-lg">
+          <span data-design-text-token="label-lg">Book an Appointment</span>
+        </button>
+      </div>
+    </nav>
+  </dialog>
+
+  <!-- APPOINTMENT REQUEST MODAL -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="appointment-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="appointment-modal-title" aria-describedby="appointment-modal-desc" class="rounded-lg bg-surface text-on-surface border border-outline p-xl max-w-lg w-full backdrop:bg-deep-teal/60">
+    <header class="flex items-start justify-between gap-md mb-lg pb-md border-b border-outline-variant">
+      <div class="flex flex-col gap-xs">
+        <h2 id="appointment-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Request an Appointment</h2>
+        <p id="appointment-modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Our care coordination team will confirm your preferred consultation time.</p>
+      </div>
+      <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="appointment-form" onsubmit="submitAppointment(event)" class="flex flex-col gap-md">
+      <div class="flex flex-col gap-xs">
+        <label for="appt-name" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Full Name</label>
+        <input id="appt-name" type="text" required placeholder="Your full name" class="rounded-md border border-outline bg-warm-white px-md py-sm font-body text-body-md text-on-surface focus:border-deep-teal focus:ring-accent">
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label for="appt-dept" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Speciality</label>
+        <select id="appt-dept" class="rounded-md border border-outline bg-warm-white px-md py-sm font-body text-body-md text-on-surface focus:border-deep-teal focus:ring-accent">
+          <option>Cardiology</option>
+          <option>Orthopaedics</option>
+          <option>Neurology</option>
+          <option>Oncology</option>
+          <option>Paediatrics</option>
+          <option>General Medicine</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label for="appt-contact" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Email or Phone</label>
+        <input id="appt-contact" type="text" required placeholder="you@domain.com or +44 ..." class="rounded-md border border-outline bg-warm-white px-md py-sm font-body text-body-md text-on-surface focus:border-deep-teal focus:ring-accent">
+      </div>
+      <div id="appt-confirmation" class="hidden rounded-md bg-soft-mint border border-outline p-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-deep-teal">Thank you. Your consultation request has been noted for our coordination team.</p>
+      </div>
+      <footer class="flex items-center justify-end gap-md pt-md border-t border-outline-variant mt-sm">
+        <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" class="rounded-full border border-primary text-primary px-lg py-sm font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="rounded-full bg-primary text-on-primary px-lg py-sm font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Confirm Request</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- DOCTOR PROFILE MODAL -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="doctor-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="doctor-modal-title" class="rounded-lg bg-surface text-on-surface border border-outline p-xl max-w-lg w-full backdrop:bg-deep-teal/60">
+    <header class="flex items-start justify-between gap-md mb-lg pb-md border-b border-outline-variant">
+      <div class="flex flex-col gap-xs">
+        <span id="doctor-modal-dept" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Speciality</span>
+        <h2 id="doctor-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Doctor Name</h2>
+        <p id="doctor-modal-qual" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Qualifications</p>
+      </div>
+      <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-md mb-lg">
+      <p id="doctor-modal-bio" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+        Conceptual portfolio profile for Veyra Hospital.
+      </p>
+    </div>
+
+    <footer class="flex items-center justify-end gap-md pt-md border-t border-outline-variant">
+      <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" class="rounded-full border border-primary text-primary px-lg py-sm font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Close</span>
+      </button>
+      <button type="button" onclick="document.getElementById(&#39;doctor-modal&#39;).close(); openAppointmentModal();" class="rounded-full bg-primary text-on-primary px-lg py-sm font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Book Consultation</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    const specialitiesData = [
+      {
+        title: "Cardiology",
+        subtitle: "Preventive & Interventional Heart Care",
+        icon: "cardiology",
+        body: "Comprehensive cardiovascular diagnostics, rhythm management, and long-term preventive care led by senior cardiac specialists."
+      },
+      {
+        title: "Orthopaedics",
+        subtitle: "Mobility & Joint Reconstruction",
+        icon: "orthopedics",
+        body: "Precision joint preservation, minimally invasive sports surgery, and coordinated physiotherapy tailored to restore natural movement."
+      },
+      {
+        title: "Neurology",
+        subtitle: "Brain, Spine & Nervous System Care",
+        icon: "neurology",
+        body: "Thoughtful diagnostic evaluation and multidisciplinary management for migraine, movement disorders, and neuro-rehabilitation."
+      },
+      {
+        title: "Oncology",
+        subtitle: "Multidisciplinary Cancer Care",
+        icon: "biotech",
+        body: "Collaborative tumour board planning, targeted medical therapies, and dedicated supportive care in calm, private surroundings."
+      },
+      {
+        title: "Paediatrics",
+        subtitle: "Family-Centred Child Health",
+        icon: "child_care",
+        body: "Reassuring, unhurried medical care for infants, children, and adolescents, designed to put young patients and parents at ease."
+      },
+      {
+        title: "General Medicine",
+        subtitle: "Preventive & Coordinated Primary Care",
+        icon: "stethoscope",
+        body: "Thorough health assessments, complex diagnostic workups, and seamless coordination across Veyra Hospital's specialist departments."
+      }
+    ];
+
+    const doctorsData = [
+      {
+        name: "Dr. Elena Vance",
+        dept: "Cardiology",
+        qual: "MD, FRCP — Consultant Cardiologist",
+        bio: "Dr. Vance leads non-invasive cardiac imaging and preventive cardiology at Veyra Hospital, focusing on early risk identification and clear, unhurried patient communication."
+      },
+      {
+        name: "Dr. Marcus Thorne",
+        dept: "Orthopaedics",
+        qual: "MBBS, MS (Orth) — Lead Orthopaedic Surgeon",
+        bio: "Dr. Thorne specialises in joint preservation and minimally invasive knee and hip reconstruction, working closely with Veyra's rehabilitation team from pre-assessment through recovery."
+      },
+      {
+        name: "Dr. Linnea Lindqvist",
+        dept: "Neurology",
+        qual: "MD, PhD — Consultant Neurologist",
+        bio: "Dr. Lindqvist directs clinical neurology pathways for complex headache, sleep, and neurodegenerative conditions, combining thorough diagnostics with longitudinal support."
+      }
+    ];
+
+    function selectSpeciality(index) {
+      const item = specialitiesData[index];
+      if (!item) return;
+      document.getElementById('preview-title').textContent = item.title;
+      document.getElementById('preview-subtitle').textContent = item.subtitle;
+      document.getElementById('preview-icon').textContent = item.icon;
+      document.getElementById('preview-body').textContent = item.body;
+    }
+
+    function openAppointmentModal() {
+      const form = document.getElementById('appointment-form');
+      const conf = document.getElementById('appt-confirmation');
+      if (form) form.reset();
+      if (conf) conf.classList.add('hidden');
+      document.getElementById('appointment-modal').showModal();
+    }
+
+    function submitAppointment(event) {
+      event.preventDefault();
+      document.getElementById('appt-confirmation').classList.remove('hidden');
+    }
+
+    function openDoctorModal(index) {
+      const doc = doctorsData[index];
+      if (!doc) return;
+      document.getElementById('doctor-modal-dept').textContent = doc.dept;
+      document.getElementById('doctor-modal-title').textContent = doc.name;
+      document.getElementById('doctor-modal-qual').textContent = doc.qual;
+      document.getElementById('doctor-modal-bio').textContent = doc.bio;
+      document.getElementById('doctor-modal').showModal();
+    }
+
+    // Subtle section reveal observer
+    const revealEls = document.querySelectorAll('.reveal-section');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+  </script>
+
+
+</body></html>
