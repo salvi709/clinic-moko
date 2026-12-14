@@ -11,12 +11,23 @@ import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from 'motion/react';
 import { AppointmentModal } from './components/AppointmentModal';
+import {
+  FacilityDiagnosticsPlate,
+  FacilityRecoverySuitePlate,
+  PhilosophyCourtyardPlate,
+  WhyVeyraStandardPlate,
+} from './components/ArchitecturalPlates';
 import { BrandMark } from './components/BrandMark';
 import { InquiryModal } from './components/InquiryModal';
-import { DoctorModal, MobileNavDrawer } from './components/Modals';
+import {
+  DoctorModal,
+  FacilityModal,
+  MobileNavDrawer,
+} from './components/Modals';
 import {
   HeroEntrance,
   ImageReveal,
@@ -27,6 +38,8 @@ import { ResilientImage } from './components/ResilientImage';
 import {
   DOCTORS,
   DoctorProfile,
+  FACILITIES,
+  FacilitySpace,
   HOSPITAL_CONTACT,
   IMAGES,
   NAV_LINKS,
@@ -42,6 +55,9 @@ export default function App() {
   const [appointmentDept, setAppointmentDept] = useState('Cardiology');
   const [appointmentDoctor, setAppointmentDoctor] = useState('');
   const [activeDoctor, setActiveDoctor] = useState<DoctorProfile | null>(null);
+  const [activeFacility, setActiveFacility] = useState<FacilitySpace | null>(
+    null
+  );
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -49,6 +65,13 @@ export default function App() {
   const prefersReducedMotion = useReducedMotion();
   const heroMediaRef = useRef<HTMLDivElement>(null);
   const specialityButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const { scrollYProgress: pageScrollProgress } = useScroll();
+  const headerProgressScale = useSpring(pageScrollProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const { scrollYProgress: heroScrollProgress } = useScroll({
     target: heroMediaRef,
@@ -59,11 +82,17 @@ export default function App() {
   const activeSpeciality =
     SPECIALITIES[selectedSpecialityIndex] ?? SPECIALITIES[0];
 
+  const matchingLeadDoctor =
+    DOCTORS.find(
+      (doc) => doc.dept.toLowerCase() === activeSpeciality.title.toLowerCase()
+    ) ?? null;
+
   const openAppointmentModal = useCallback(
     (dept?: string, doctorName = '') => {
       setIsMobileDrawerOpen(false);
       setIsInquiryOpen(false);
       setActiveDoctor(null);
+      setActiveFacility(null);
       setAppointmentDept(dept ?? activeSpeciality.title);
       setAppointmentDoctor(doctorName);
       setIsAppointmentOpen(true);
@@ -75,6 +104,7 @@ export default function App() {
     setIsMobileDrawerOpen(false);
     setIsAppointmentOpen(false);
     setActiveDoctor(null);
+    setActiveFacility(null);
     setIsInquiryOpen(true);
   }, []);
 
@@ -238,6 +268,15 @@ export default function App() {
               </button>
             </div>
           </div>
+
+          {/* Subtle scroll-progress hairline */}
+          {!prefersReducedMotion && (
+            <motion.div
+              aria-hidden="true"
+              style={{ scaleX: headerProgressScale }}
+              className="h-[2px] w-full bg-warm-sand origin-left opacity-70"
+            />
+          )}
         </header>
 
         <main id="main-content" className="flex-1">
@@ -315,7 +354,7 @@ export default function App() {
                           src={IMAGES.heroCareDetail.src}
                           alt={IMAGES.heroCareDetail.alt}
                           aspectClassName="aspect-[3/4]"
-                          className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
+                          className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
                         />
                       </div>
                     </HeroEntrance>
@@ -340,21 +379,16 @@ export default function App() {
           {/* SECTION 03 — INTRODUCTION */}
           <section
             id="about"
-            className="border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg"
+            className="scroll-mt-20 border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg"
           >
             <div className="max-w-7xl mx-auto px-6 md:px-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                {/* Left Architectural Image */}
+                {/* Left Architectural Elevation Study */}
                 <div className="lg:col-span-6 order-2 lg:order-1">
                   <ImageReveal>
-                    <div className="relative p-4 sm:p-6 bg-soft-mint rounded-xl">
-                      <div className="overflow-hidden rounded-lg">
-                        <ResilientImage
-                          src={IMAGES.introPhilosophy.src}
-                          alt={IMAGES.introPhilosophy.alt}
-                          aspectClassName="aspect-[4/3]"
-                          className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
-                        />
+                    <div className="relative p-4 sm:p-6 bg-soft-mint rounded-xl border border-outline-variant">
+                      <div className="overflow-hidden rounded-lg border border-outline-variant shadow-[0_8px_24px_rgba(18,59,64,0.06)]">
+                        <PhilosophyCourtyardPlate className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]" />
                       </div>
                     </div>
                   </ImageReveal>
@@ -383,7 +417,7 @@ export default function App() {
           {/* SECTION 04 — SPECIALITIES */}
           <section
             id="specialities"
-            className="border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg"
+            className="scroll-mt-20 border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg"
           >
             <div className="max-w-7xl mx-auto px-6 md:px-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -404,7 +438,7 @@ export default function App() {
                   {/* Preview Card (Desktop / Tablet Prominent View) */}
                   <article
                     aria-live="polite"
-                    className="hidden lg:flex bg-surface-container text-on-soft-mint rounded-lg p-8 flex-col gap-4 border border-outline min-h-[280px]"
+                    className="hidden lg:flex bg-surface-container text-on-soft-mint rounded-lg p-8 flex-col gap-4 border border-outline min-h-[300px]"
                   >
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -434,15 +468,54 @@ export default function App() {
                             {activeSpeciality.subtitle}
                           </p>
                         </header>
-                        <div>
+                        <div className="flex flex-col gap-2">
                           <p className="font-body text-body-md text-on-surface text-pretty">
                             {activeSpeciality.previewBody}
                           </p>
+                          <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                            {activeSpeciality.consultationSummary}
+                          </p>
                         </div>
+
+                        {matchingLeadDoctor && (
+                          <div className="flex items-center justify-between gap-3 pt-3 border-t border-outline/70">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="w-10 h-12 rounded-sm overflow-hidden border border-outline bg-warm-white shrink-0">
+                                <ResilientImage
+                                  src={matchingLeadDoctor.image}
+                                  alt={matchingLeadDoctor.alt}
+                                  aspectClassName="aspect-[3/4]"
+                                  className="w-full h-full object-cover object-top"
+                                />
+                              </div>
+                              <div className="min-w-0">
+                                <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+                                  Lead Specialist
+                                </span>
+                                <span className="font-title text-body-sm font-medium text-deep-teal truncate block">
+                                  {matchingLeadDoctor.name}
+                                </span>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setActiveDoctor(matchingLeadDoctor)}
+                              className="font-label text-label-lg text-deep-teal underline underline-offset-4 hover:text-on-surface-variant transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                            >
+                              View profile
+                            </button>
+                          </div>
+                        )}
+
                         <div className="pt-2">
                           <button
                             type="button"
-                            onClick={() => openAppointmentModal(activeSpeciality.title)}
+                            onClick={() =>
+                              openAppointmentModal(
+                                activeSpeciality.title,
+                                matchingLeadDoctor?.name ?? ''
+                              )
+                            }
                             className="inline-flex items-center gap-1 font-label text-label-lg text-deep-teal hover:text-on-surface-variant transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm whitespace-nowrap"
                           >
                             <span>Book a specialist consultation</span>
@@ -463,6 +536,11 @@ export default function App() {
                 <div className="lg:col-span-7 flex flex-col border-t border-outline">
                   {SPECIALITIES.map((item, idx) => {
                     const isActive = idx === selectedSpecialityIndex;
+                    const itemLeadDoctor =
+                      DOCTORS.find(
+                        (doc) =>
+                          doc.dept.toLowerCase() === item.title.toLowerCase()
+                      ) ?? null;
                     return (
                       <RevealBlock
                         key={item.id}
@@ -513,14 +591,19 @@ export default function App() {
 
                         {/* Mobile inline department focus details right where user taps */}
                         {isActive && (
-                          <div className="lg:hidden pb-6 pt-1 px-4 -mx-4 bg-soft-mint/60 flex flex-col gap-2">
+                          <div className="lg:hidden pb-6 pt-1 px-4 -mx-4 bg-soft-mint/60 flex flex-col gap-3">
                             <p className="font-body text-body-sm text-deep-teal">
                               {item.previewBody}
                             </p>
-                            <div>
+                            <div className="flex flex-wrap items-center gap-4">
                               <button
                                 type="button"
-                                onClick={() => openAppointmentModal(item.title)}
+                                onClick={() =>
+                                  openAppointmentModal(
+                                    item.title,
+                                    itemLeadDoctor?.name ?? ''
+                                  )
+                                }
                                 className="inline-flex items-center gap-1 font-label text-label-lg text-deep-teal hover:text-on-surface-variant py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                               >
                                 <span>Book a specialist consultation</span>
@@ -531,6 +614,15 @@ export default function App() {
                                   arrow_forward
                                 </span>
                               </button>
+                              {itemLeadDoctor && (
+                                <button
+                                  type="button"
+                                  onClick={() => setActiveDoctor(itemLeadDoctor)}
+                                  className="font-label text-label-lg text-on-surface-variant underline underline-offset-4 hover:text-deep-teal py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                                >
+                                  Meet {itemLeadDoctor.name}
+                                </button>
+                              )}
                             </div>
                           </div>
                         )}
@@ -579,17 +671,12 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Right Editorial Portrait */}
+                {/* Right Editorial Architectural Sanctuary Study */}
                 <div className="lg:col-span-5 lg:col-start-8">
                   <ImageReveal>
                     <div className="overflow-hidden rounded-xl border border-outline bg-warm-white p-2">
-                      <div className="overflow-hidden rounded-lg">
-                        <ResilientImage
-                          src={IMAGES.whyVeyraCare.src}
-                          alt={IMAGES.whyVeyraCare.alt}
-                          aspectClassName="aspect-[3/4]"
-                          className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
-                        />
+                      <div className="overflow-hidden rounded-lg border border-outline-variant">
+                        <WhyVeyraStandardPlate className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]" />
                       </div>
                     </div>
                   </ImageReveal>
@@ -601,7 +688,7 @@ export default function App() {
           {/* SECTION 06 — FEATURED DOCTORS */}
           <section
             id="doctors"
-            className="bg-warm-white py-section-sm lg:py-section-lg"
+            className="scroll-mt-20 bg-warm-white py-section-sm lg:py-section-lg"
           >
             <div className="max-w-7xl mx-auto px-6 md:px-12">
               <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-outline-variant mb-12">
@@ -628,14 +715,19 @@ export default function App() {
                   >
                     <article className="flex flex-col justify-between gap-6 group w-full">
                       <div className="flex flex-col gap-4">
-                        <div className="overflow-hidden rounded-lg bg-soft-mint border border-outline-variant">
+                        <button
+                          type="button"
+                          onClick={() => setActiveDoctor(doc)}
+                          aria-label={`View profile for ${doc.name}`}
+                          className="overflow-hidden rounded-lg bg-soft-mint border border-outline-variant text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
                           <ResilientImage
                             src={doc.image}
                             alt={doc.alt}
                             aspectClassName="aspect-[3/4]"
                             className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                           />
-                        </div>
+                        </button>
                         <header className="flex flex-col gap-1 pt-1">
                           <span className="font-label text-label-md uppercase text-on-surface-variant">
                             {doc.dept}
@@ -648,7 +740,7 @@ export default function App() {
                           </p>
                         </header>
                       </div>
-                      <footer className="pt-2 border-t border-outline-variant">
+                      <footer className="pt-2 border-t border-outline-variant flex items-center justify-between gap-4">
                         <button
                           type="button"
                           onClick={() => setActiveDoctor(doc)}
@@ -662,6 +754,13 @@ export default function App() {
                             arrow_forward
                           </span>
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => openAppointmentModal(doc.dept, doc.name)}
+                          className="font-label text-label-lg text-on-surface-variant hover:text-deep-teal transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-1 whitespace-nowrap"
+                        >
+                          Book
+                        </button>
                       </footer>
                     </article>
                   </RevealBlock>
@@ -673,7 +772,7 @@ export default function App() {
           {/* SECTION 07 — FACILITIES */}
           <section
             id="facilities"
-            className="border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg"
+            className="scroll-mt-20 border-t border-outline-variant bg-warm-white py-section-sm lg:py-section-lg"
           >
             <div className="max-w-7xl mx-auto px-6 md:px-12">
               <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 items-end">
@@ -687,7 +786,7 @@ export default function App() {
                 </div>
                 <div className="lg:col-span-5">
                   <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                    Natural timber, daylight-filled courtyards, and quiet clinical suites replace harsh institutional corridors with restorative calm.
+                    Natural timber, daylight-filled courtyards, and quiet clinical suites replace harsh institutional corridors with restorative calm. Select any space to inspect architectural details.
                   </p>
                 </div>
               </RevealBlock>
@@ -697,64 +796,88 @@ export default function App() {
                 {/* Wide Hero Architecture Frame */}
                 <figure className="lg:col-span-12 flex flex-col gap-2">
                   <ImageReveal>
-                    <div className="overflow-hidden rounded-xl border border-outline-variant bg-soft-mint">
+                    <button
+                      type="button"
+                      onClick={() => setActiveFacility(FACILITIES[0])}
+                      aria-label={`Inspect ${FACILITIES[0].title}`}
+                      className="group block w-full text-left overflow-hidden rounded-xl border border-outline-variant bg-soft-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
                       <ResilientImage
                         src={IMAGES.facilityAtrium.src}
                         alt={IMAGES.facilityAtrium.alt}
                         aspectClassName="aspect-[16/9]"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                       />
-                    </div>
+                    </button>
                   </ImageReveal>
                   <figcaption className="flex flex-wrap items-center justify-between gap-2 pt-1 border-b border-outline-variant pb-2">
-                    <span className="font-title text-title-md text-deep-teal">
-                      The Central Courtyard &amp; Reception Pavilion
-                    </span>
-                    <span className="font-label text-label-md uppercase text-on-surface-variant">
-                      Ground Level
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFacility(FACILITIES[0])}
+                      className="font-title text-title-md text-deep-teal hover:text-on-surface-variant transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    >
+                      {FACILITIES[0].title}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFacility(FACILITIES[0])}
+                      className="inline-flex items-center gap-1 font-label text-label-md uppercase text-on-surface-variant hover:text-deep-teal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    >
+                      <span>{FACILITIES[0].level} · Inspect space</span>
+                      <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                        arrow_forward
+                      </span>
+                    </button>
                   </figcaption>
                 </figure>
 
-                {/* Asymmetric Secondary Frames */}
+                {/* Asymmetric Secondary Architectural Plates */}
                 <figure className="lg:col-span-7 flex flex-col gap-2">
                   <ImageReveal delay={0.05}>
-                    <div className="overflow-hidden rounded-lg border border-outline-variant bg-soft-mint">
-                      <ResilientImage
-                        src={IMAGES.facilitySuite.src}
-                        alt={IMAGES.facilitySuite.alt}
-                        aspectClassName="aspect-[4/3]"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
-                      />
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFacility(FACILITIES[1])}
+                      aria-label={`Inspect ${FACILITIES[1].title}`}
+                      className="group block w-full text-left overflow-hidden rounded-lg border border-outline-variant bg-soft-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <FacilityRecoverySuitePlate className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]" />
+                    </button>
                   </ImageReveal>
                   <figcaption className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span className="font-title text-title-md text-deep-teal">
-                      Private Recovery Suites
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFacility(FACILITIES[1])}
+                      className="font-title text-title-md text-deep-teal hover:text-on-surface-variant transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    >
+                      {FACILITIES[1].title}
+                    </button>
                     <span className="font-body text-body-sm text-on-surface-variant">
-                      Quiet daylight-filtered inpatient rooms
+                      {FACILITIES[1].shortNote}
                     </span>
                   </figcaption>
                 </figure>
 
                 <figure className="lg:col-span-5 flex flex-col gap-2">
                   <ImageReveal delay={0.12}>
-                    <div className="overflow-hidden rounded-lg border border-outline-variant bg-soft-mint">
-                      <ResilientImage
-                        src={IMAGES.facilityDiagnostics.src}
-                        alt={IMAGES.facilityDiagnostics.alt}
-                        aspectClassName="aspect-[4/3]"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
-                      />
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFacility(FACILITIES[2])}
+                      aria-label={`Inspect ${FACILITIES[2].title}`}
+                      className="group block w-full text-left overflow-hidden rounded-lg border border-outline-variant bg-deep-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <FacilityDiagnosticsPlate className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]" />
+                    </button>
                   </ImageReveal>
                   <figcaption className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span className="font-title text-title-md text-deep-teal">
-                      Diagnostic Imaging Centre
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFacility(FACILITIES[2])}
+                      className="font-title text-title-md text-deep-teal hover:text-on-surface-variant transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    >
+                      {FACILITIES[2].title}
+                    </button>
                     <span className="font-body text-body-sm text-on-surface-variant">
-                      Warm ambient clinical suites
+                      {FACILITIES[2].shortNote}
                     </span>
                   </figcaption>
                 </figure>
@@ -765,7 +888,7 @@ export default function App() {
           {/* SECTION 08 — APPOINTMENT CTA */}
           <section
             id="contact"
-            className="bg-deep-teal text-on-deep-teal py-section-sm lg:py-section-lg"
+            className="scroll-mt-20 bg-deep-teal text-on-deep-teal py-section-sm lg:py-section-lg"
           >
             <div className="max-w-7xl mx-auto px-6 md:px-12">
               <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center border-y border-sage/30 py-12 lg:py-16">
@@ -811,7 +934,7 @@ export default function App() {
 
                   <div className="flex flex-col lg:items-end gap-1">
                     <span className="font-body text-body-sm text-sage">
-                      Direct Care Coordination
+                      Direct Care Coordination · {HOSPITAL_CONTACT.visitingHours}
                     </span>
                     <a
                       href={HOSPITAL_CONTACT.phoneHref}
@@ -989,6 +1112,13 @@ export default function App() {
           onBookConsultation={(dept, docName) =>
             openAppointmentModal(dept, docName)
           }
+        />
+
+        <FacilityModal
+          facility={activeFacility}
+          onClose={() => setActiveFacility(null)}
+          onOpenAppointment={() => openAppointmentModal()}
+          onOpenInquiry={openInquiryModal}
         />
       </div>
     </MotionConfig>

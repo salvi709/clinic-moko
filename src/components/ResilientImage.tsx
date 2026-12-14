@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BrandMark } from './BrandMark';
 
 interface ResilientImageProps {
@@ -16,8 +16,23 @@ export function ResilientImage({
   aspectClassName = 'aspect-[4/3]',
   priority = false,
 }: ResilientImageProps) {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+    const imgEl = imgRef.current;
+    if (imgEl && imgEl.complete) {
+      if (imgEl.naturalWidth > 0) {
+        setIsLoaded(true);
+      } else {
+        setIsLoaded(false);
+      }
+    } else {
+      setIsLoaded(false);
+    }
+  }, [src]);
 
   if (hasError) {
     return (
@@ -43,6 +58,7 @@ export function ResilientImage({
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"

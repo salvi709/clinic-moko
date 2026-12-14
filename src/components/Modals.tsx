@@ -1,4 +1,14 @@
-import { DoctorProfile, HOSPITAL_CONTACT, NAV_LINKS } from '../data/hospitalData';
+import {
+  DoctorProfile,
+  FacilitySpace,
+  HOSPITAL_CONTACT,
+  IMAGES,
+  NAV_LINKS,
+} from '../data/hospitalData';
+import {
+  FacilityDiagnosticsPlate,
+  FacilityRecoverySuitePlate,
+} from './ArchitecturalPlates';
 import { ResilientImage } from './ResilientImage';
 import { ReusableModal } from './ReusableModal';
 
@@ -161,6 +171,105 @@ export function DoctorModal({
             </button>
           </footer>
         </>
+      )}
+    </ReusableModal>
+  );
+}
+
+interface FacilityModalProps {
+  facility: FacilitySpace | null;
+  onClose: () => void;
+  onOpenAppointment: () => void;
+  onOpenInquiry: () => void;
+}
+
+export function FacilityModal({
+  facility,
+  onClose,
+  onOpenAppointment,
+  onOpenInquiry,
+}: FacilityModalProps) {
+  return (
+    <ReusableModal
+      isOpen={Boolean(facility)}
+      onClose={onClose}
+      titleId="facility-modal-title"
+      kicker={facility ? `Architecture & Spaces · ${facility.level}` : undefined}
+      title={facility?.title ?? ''}
+      subtitle={facility?.shortNote}
+      maxWidthClass="max-w-2xl"
+      closeLabel="Close space details"
+    >
+      {facility && (
+        <div className="flex flex-col gap-6">
+          <div className="overflow-hidden rounded-lg border border-outline-variant bg-soft-mint">
+            {facility.id === 'atrium' && (
+              <ResilientImage
+                src={IMAGES.facilityAtrium.src}
+                alt={IMAGES.facilityAtrium.alt}
+                aspectClassName="aspect-[16/9]"
+                className="w-full h-full object-cover"
+              />
+            )}
+            {facility.id === 'suites' && <FacilityRecoverySuitePlate />}
+            {facility.id === 'diagnostics' && <FacilityDiagnosticsPlate />}
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <p className="font-body text-body-md text-on-surface-variant text-pretty">
+              {facility.description}
+            </p>
+
+            <div className="rounded-md bg-soft-mint/60 border border-outline-variant p-4 flex flex-col gap-2">
+              <span className="font-label text-label-sm uppercase text-deep-teal">
+                Spatial &amp; Patient Experience Highlights
+              </span>
+              <ul className="flex flex-col gap-1.5">
+                {facility.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 font-body text-body-sm text-on-surface"
+                  >
+                    <span
+                      className="material-symbols-outlined text-title-md text-deep-teal shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    >
+                      check_small
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="font-body text-body-sm text-on-surface-variant">
+              Visiting &amp; Outpatient Hours: {HOSPITAL_CONTACT.visitingHours}
+            </p>
+          </div>
+
+          <footer className="flex flex-wrap items-center justify-end gap-4 pt-4 border-t border-outline-variant">
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenInquiry();
+              }}
+              className="rounded-full border border-primary text-primary px-6 py-2 font-label text-label-lg hover:bg-surface-container transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              <span>Arrange a Visit Inquiry</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenAppointment();
+              }}
+              className="rounded-full bg-primary text-on-primary px-6 py-2 font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              <span>Request an Appointment</span>
+            </button>
+          </footer>
+        </div>
       )}
     </ReusableModal>
   );
